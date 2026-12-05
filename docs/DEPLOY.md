@@ -67,7 +67,9 @@ tokens. Use another address of yours.
 ## 4. Run the workflows (Actions tab)
 
 1. **Deploy demo contracts to Sepolia → Run workflow.** It deploys the contracts, commits their
-   addresses to `incoming/ps2-project/deployments/sepolia.json`, and republishes the site.
+   addresses to `incoming/ps2-project/deployments/sepolia.json`, then runs **Seed Sepolia showcase
+   account**, which gives the deployer the test assets and approvals the playground's Sepolia examples
+   simulate with, and republishes the site. Rerun the seed workflow by hand any time to top it up.
 2. **Publish site → Run workflow** (if it hasn't run already). Its summary shows the site URL
    (`https://<user>.github.io/<repo>/`).
 

@@ -240,7 +240,8 @@ Evidence is written to `artifacts/`.
 | **MVP checks** | push / PR | Clean install, typecheck, every test suite, contract tests, demo smoke tests, extension and evidence artifacts, Docker build |
 | **Publish site** | push to `main`, after deploys | Builds the extension ZIP against `ANALYSIS_API_URL`, builds the site, deploys to GitHub Pages |
 | **Deploy analysis API to Render** | after MVP checks pass on `main` | Render deploys the checked commit (`autoDeployTrigger: checksPass`); the workflow waits for `/ready` and republishes the site |
-| **Deploy demo contracts to Sepolia** | manual | Tests the contracts, deploys with Sepolia's own gas estimates (Glamsterdam pricing), commits the addresses, republishes the site |
+| **Deploy demo contracts to Sepolia** | manual | Tests the contracts, deploys with Sepolia's own gas estimates (Glamsterdam pricing), commits the addresses, then seeds the showcase account |
+| **Seed Sepolia showcase account** | after a Sepolia deploy, or manual | Tops the showcase account up with test assets and drainer approvals (idempotent), records it, republishes the site |
 | **Keep analysis API awake** | every 10 min (backup) | Pings `/health`; the main keep-alive is an external cron job |
 | **Deploy analysis API** (VM) | manual | Alternative: GHCR image → any Docker VM over verified SSH, behind Caddy HTTPS |
 

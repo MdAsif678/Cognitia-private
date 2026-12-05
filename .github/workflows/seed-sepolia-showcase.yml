@@ -1,0 +1,53 @@
+name: Seed Sepolia showcase account
+# Testnet-only. Gives the demo deployer account the test assets and approvals the playground's
+# "Our demo contracts on Sepolia" examples rely on (pUSD plus an approval to FakeRewardsDrainer, pNFTs
+# plus approve-all for FakeNFTRewards, ERC-1155 badges), records it as deployment.showcase in
+# incoming/ps2-project/deployments/sepolia.json and republishes the site.
+#
+# Idempotent: rerunning only sends what is missing (for example after someone ran a drain for real).
+# Runs automatically after "Deploy demo contracts to Sepolia"; run it by hand to top the account up.
+#
+# Needs, in the "sepolia" environment: secrets.SEPOLIA_RPC_URL and secrets.SEPOLIA_DEPLOYER_KEY.
+on:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: deploy-sepolia-showcase
+  cancel-in-progress: false
+jobs:
+  seed:
+    environment: sepolia
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Seed the showcase account
+        env:
+          RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
+          PRIVATE_KEY: ${{ secrets.SEPOLIA_DEPLOYER_KEY }}
+        run: |
+          if [ -z "$RPC_URL" ] || [ -z "$PRIVATE_KEY" ]; then
+            echo "::error::Set SEPOLIA_RPC_URL and SEPOLIA_DEPLOYER_KEY in the 'sepolia' environment first."
+            exit 1
+          fi
+          npx tsx scripts/seed-showcase.ts incoming/ps2-project/deployments/sepolia.json
+      - name: Commit the showcase record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add incoming/ps2-project/deployments/sepolia.json
+          git commit -m "chore(demo): record Sepolia showcase account" || echo "Nothing to commit"
+          git push
+      - name: Republish the site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run site.yml --ref main

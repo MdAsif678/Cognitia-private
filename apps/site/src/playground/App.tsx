@@ -21,6 +21,7 @@ const TEMPLATES: Record<string, (account: string) => string> = {
 
 const isAddress = (v: string) => /^0x[0-9a-fA-F]{40}$/.test(v.trim());
 const isTxHash = (v: string) => /^0x[0-9a-fA-F]{64}$/.test(v.trim());
+const shortAddress = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 function downloadJson(name: string, data: unknown) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
@@ -65,8 +66,9 @@ export function App() {
   }
 
   function runScenario(s: Scenario) {
-    if (!isAddress(account)) return setFormError('"Simulate as" must be a 0x… address (40 hex characters).');
-    void run(s.id, s.title, () => analyze(s.title, { chainId: s.chainId, origin: s.origin, account: account.trim(), method: s.method, params: s.params(account.trim()) }, s.expected));
+    if (!s.account && !isAddress(account)) return setFormError('"Simulate as" must be a 0x… address (40 hex characters).');
+    const who = s.account ?? account.trim();
+    void run(s.id, s.title, () => analyze(s.title, { chainId: s.chainId, origin: s.origin, account: who, method: s.method, params: s.params(who) }, s.expected));
   }
 
   function runCustom() {
@@ -113,6 +115,15 @@ export function App() {
             <p className="label">Live Ethereum mainnet state</p>
             {groups.mainnet.map((s) => <ScenarioButton key={s.id} s={s} active={activeId === s.id} disabled={disabled} onClick={() => runScenario(s)} />)}
             <p className="label" style={{ marginTop: 18 }}>Our demo contracts on {config.demo.chainName}</p>
+            {demoDeployed && groups.demo[0]?.account && (
+              <p className="muted small-text pg-showcase">
+                These run as our showcase account{' '}
+                {config.demo.explorerUrl
+                  ? <a href={`${config.demo.explorerUrl}/address/${groups.demo[0].account}`} target="_blank" rel="noreferrer"><code>{shortAddress(groups.demo[0].account)}</code></a>
+                  : <code>{shortAddress(groups.demo[0].account)}</code>}
+                , which really holds test pUSD and pNFTs and has given the approvals these traps use.
+              </p>
+            )}
             {demoDeployed
               ? groups.demo.map((s) => <ScenarioButton key={s.id} s={s} active={activeId === s.id} disabled={disabled} onClick={() => runScenario(s)} />)
               : <p className="muted small-text">Not deployed yet. Run the <em>Deploy demo contracts to Sepolia</em> workflow and these appear here.</p>}

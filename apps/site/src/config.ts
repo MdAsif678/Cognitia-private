@@ -20,6 +20,8 @@ export type SiteConfig = {
     explorerUrl: string;
     faucetUrl: string;
     attacker: string;
+    /** Account the playground's demo examples simulate as: it holds the test assets and approvals they act on. */
+    showcaseAccount: string;
     contracts: DemoContracts;
   };
   /** Documented real attack transactions offered as one-click replays: { label, chainId, txHash, source }. */

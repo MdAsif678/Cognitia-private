@@ -38,6 +38,8 @@ if (deployment) {
   }
   demo.rpcUrl = deployment.rpcUrl ?? demo.rpcUrl;
   demo.attacker = deployment.attacker ?? demo.attacker;
+  // Seeded by scripts/seed-showcase.ts on Sepolia; the local demo's seeded wallet otherwise.
+  demo.showcaseAccount = deployment.showcase?.account ?? deployment.testWallet ?? demo.showcaseAccount;
   for (const key of Object.keys(demo.contracts)) demo.contracts[key] = deployment.contracts?.[key] ?? demo.contracts[key];
 }
 
