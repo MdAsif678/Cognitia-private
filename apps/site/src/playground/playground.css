@@ -21,6 +21,9 @@ html:root body { font: 15px/1.6 var(--sans); background: var(--ground); }
 .pg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pg-list { max-height: calc(100vh - 330px); overflow-y: auto; padding-right: 4px; }
 @media (max-width: 900px) { .pg-list { max-height: none; } }
+.pg-showcase { margin: -2px 0 4px; line-height: 1.5; }
+.pg-showcase a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.pg-showcase code { font: 12px var(--mono); }
 
 .pg-item {
   display: grid; gap: 4px; text-align: left; width: 100%; cursor: pointer;

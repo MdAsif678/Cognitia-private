@@ -11,6 +11,7 @@
     "explorerUrl": "https://sepolia.etherscan.io",
     "faucetUrl": "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
     "attacker": "",
+    "showcaseAccount": "",
     "contracts": {
       "testToken": "",
       "testNFT": "",

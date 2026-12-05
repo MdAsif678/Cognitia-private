@@ -72,7 +72,9 @@ jobs:
           git add incoming/ps2-project/deployments/sepolia.json incoming/ps2-project/broadcast/DeployAll.s.sol/11155111/run-latest.json
           git commit -m "chore(demo): record Sepolia demo contract deployment" || echo "Nothing to commit"
           git push
-      - name: Republish the site with the new addresses
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run site.yml --ref "${GITHUB_REF_NAME}"
+  # New contracts start empty: give the showcase account its test assets and approvals again.
+  # (The seed workflow republishes the site once it has recorded the account.)
+  seed-showcase:
+    needs: deploy
+    uses: ./.github/workflows/seed-sepolia-showcase.yml
+    secrets: inherit

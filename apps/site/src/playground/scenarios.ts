@@ -12,6 +12,8 @@ export type Scenario = {
   method: 'eth_sendTransaction' | 'eth_signTypedData_v4' | 'personal_sign';
   /** Built lazily so the "simulate as" account the visitor typed is used. */
   params: (account: string) => unknown[];
+  /** Fixed account to simulate as instead of the visitor's (demo examples need an account with test assets). */
+  account?: string;
 };
 
 const MAX_UINT256 = 'f'.repeat(64);
@@ -120,7 +122,10 @@ function demoScenarios(): Scenario[] {
   const attacker = config.demo.attacker;
   const chainId = config.demo.chainId;
   const origin = 'https://aura-rewards.demo';
-  return [
+  // The drains only show their effect for an account that holds test assets and has approved the
+  // drainers, so these examples run as the seeded showcase account rather than the visitor's.
+  const showcase = /^0x[0-9a-fA-F]{40}$/.test(config.demo.showcaseAccount) ? config.demo.showcaseAccount : undefined;
+  const list: Scenario[] = [
     { id: 'demo-claim-drain', group: 'demo', expected: 'critical', chainId, origin, method: 'eth_sendTransaction', title: 'Claim staking yield', detail: 'Our FakeRewardsDrainer: claim() spends an existing approval and moves your pUSD to the attacker.', params: tx(c.fakeRewardsDrainer, SEL.claim) },
     { id: 'demo-claim-rewards', group: 'demo', expected: 'critical', chainId, origin, method: 'eth_sendTransaction', title: 'Claim NFT rewards', detail: 'Our FakeNFTRewards: claimRewards() sweeps every pNFT you approved it for.', params: tx(c.fakeNftRewards, SEL.claimRewards) },
     { id: 'demo-eligibility', group: 'demo', expected: 'high', chainId, origin, method: 'eth_sendTransaction', title: '"Verify eligibility" (approve-all)', detail: 'setApprovalForAll on pNFT for the rewards contract, the step that makes the sweep possible.', params: tx(c.testNFT, SEL.setApprovalForAll + pad(c.fakeNftRewards) + uint(1n)) },
@@ -132,6 +137,7 @@ function demoScenarios(): Scenario[] {
     },
     { id: 'demo-transfer', group: 'demo', expected: 'low', chainId, origin, method: 'eth_sendTransaction', title: 'Send 10 pUSD (safe)', detail: 'Benign control on the demo token.', params: tx(c.testToken, SEL.transfer + pad(FRIEND) + uint(10n * 10n ** 18n)) },
   ];
+  return showcase ? list.map((s) => ({ ...s, account: showcase })) : list;
 }
 
 export const scenarios: Scenario[] = [...mainnet, ...demoScenarios()];
