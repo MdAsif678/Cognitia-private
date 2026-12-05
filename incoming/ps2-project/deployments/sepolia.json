@@ -11,5 +11,14 @@
   },
   "deployedAt": "2026-11-27T12:24:14.296Z",
   "blockNumber": "12223307",
-  "commit": "ce5ba1eb7ff21d4868a6415b6f5919c1c4f4dc15"
+  "commit": "ce5ba1eb7ff21d4868a6415b6f5919c1c4f4dc15",
+  "showcase": {
+    "account": "0x1030133132E33F475597244aa23FC603C7b2A824",
+    "nftIds": [
+      "1",
+      "2",
+      "3"
+    ],
+    "seededAt": "2026-12-05T14:19:49.976Z"
+  }
 }
