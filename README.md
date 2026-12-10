@@ -7,14 +7,14 @@
 **A pre-execution transaction interceptor and malicious signature simulator for EVM wallets.**<br>
 Cognitia stops every transaction and signature request before your wallet shows it, runs it on a private fork of the live chain, and tells you in plain words what would really happen to your assets.
 
-[**Live site**](https://mdasif678.github.io/Cognitia-private/) ·
-[**Playground**](https://mdasif678.github.io/Cognitia-private/playground.html) ·
-[**Live demo (Sepolia)**](https://mdasif678.github.io/Cognitia-private/demo.html) ·
-[**Download the extension**](https://mdasif678.github.io/Cognitia-private/install.html)
+[**Live site**](https://code-blooded-labs.github.io/Cognitia/) ·
+[**Playground**](https://code-blooded-labs.github.io/Cognitia/playground.html) ·
+[**Live demo (Sepolia)**](https://code-blooded-labs.github.io/Cognitia/demo.html) ·
+[**Download the extension**](https://code-blooded-labs.github.io/Cognitia/install.html)
 
-[![MVP checks](https://github.com/MdAsif678/Cognitia-private/actions/workflows/ci.yml/badge.svg)](https://github.com/MdAsif678/Cognitia-private/actions/workflows/ci.yml)
-[![Publish site](https://github.com/MdAsif678/Cognitia-private/actions/workflows/site.yml/badge.svg)](https://github.com/MdAsif678/Cognitia-private/actions/workflows/site.yml)
-[![Deploy API to Render](https://github.com/MdAsif678/Cognitia-private/actions/workflows/deploy-render.yml/badge.svg)](https://github.com/MdAsif678/Cognitia-private/actions/workflows/deploy-render.yml)
+[![MVP checks](https://github.com/code-blooded-labs/Cognitia/actions/workflows/ci.yml/badge.svg)](https://github.com/code-blooded-labs/Cognitia/actions/workflows/ci.yml)
+[![Publish site](https://github.com/code-blooded-labs/Cognitia/actions/workflows/site.yml/badge.svg)](https://github.com/code-blooded-labs/Cognitia/actions/workflows/site.yml)
+[![Deploy API to Render](https://github.com/code-blooded-labs/Cognitia/actions/workflows/deploy-render.yml/badge.svg)](https://github.com/code-blooded-labs/Cognitia/actions/workflows/deploy-render.yml)
 
 Chrome · Edge · Brave &nbsp;|&nbsp; MetaMask and any EIP-6963 wallet &nbsp;|&nbsp; Ethereum mainnet and Sepolia
 
@@ -79,9 +79,9 @@ sequenceDiagram
 
 | | What you need | What you see |
 |---|---|---|
-| [**Playground**](https://mdasif678.github.io/Cognitia-private/playground.html) | Nothing | Run real attack patterns against **live Ethereum mainnet**, paste any wallet request, or replay a mined transaction hash. Renders the extension's real report component. |
-| [**Extension**](https://mdasif678.github.io/Cognitia-private/install.html) | Chrome + MetaMask | Download the ZIP → `chrome://extensions` → Developer mode → **Load unpacked**. Every request on every site is held and analysed before MetaMask opens. |
-| [**Live demo**](https://mdasif678.github.io/Cognitia-private/demo.html) | Extension + a **test** wallet with a little Sepolia ETH | A deliberately malicious "rewards" dApp built on our own deployed contracts. Mint test assets, take an offer, watch Cognitia stop it. |
+| [**Playground**](https://code-blooded-labs.github.io/Cognitia/playground.html) | Nothing | Run real attack patterns against **live Ethereum mainnet**, paste any wallet request, or replay a mined transaction hash. Renders the extension's real report component. |
+| [**Extension**](https://code-blooded-labs.github.io/Cognitia/install.html) | Chrome + MetaMask | Download the ZIP → `chrome://extensions` → Developer mode → **Load unpacked**. Every request on every site is held and analysed before MetaMask opens. |
+| [**Live demo**](https://code-blooded-labs.github.io/Cognitia/demo.html) | Extension + a **test** wallet with a little Sepolia ETH | A deliberately malicious "rewards" dApp built on our own deployed contracts. Mint test assets, take an offer, watch Cognitia stop it. |
 
 > Use a test wallet for the live demo. The page is malicious on purpose.
 
@@ -102,9 +102,9 @@ sequenceDiagram
 
 | Piece | Where | Deployed by |
 |---|---|---|
-| Website | https://mdasif678.github.io/Cognitia-private/ | **Publish site** → GitHub Pages |
+| Website | https://code-blooded-labs.github.io/Cognitia/ | **Publish site** → GitHub Pages |
 | Analysis API | [cognitia-api.onrender.com](https://cognitia-api.onrender.com/health) ([`/health`](https://cognitia-api.onrender.com/health) · [`/ready`](https://cognitia-api.onrender.com/ready)) | Render Blueprint (`render.yaml`), deployed after **MVP checks** pass |
-| Extension ZIP | [cognitia-extension.zip](https://mdasif678.github.io/Cognitia-private/downloads/cognitia-extension.zip) | Built in **Publish site** against the live API |
+| Extension ZIP | [cognitia-extension.zip](https://code-blooded-labs.github.io/Cognitia/downloads/cognitia-extension.zip) | Built in **Publish site** against the live API |
 | Demo contracts | Sepolia (below) | **Deploy demo contracts to Sepolia** |
 
 **Sepolia contracts** (`incoming/ps2-project/deployments/sepolia.json`):
@@ -260,6 +260,6 @@ No secrets are stored in the repository. Deploy keys live in GitHub environment 
 <div align="center">
 
 Built by team **Code-Blooded**. Cognitia started at COGNITIA 2026 (Blockchain & Cybersecurity track) and is maintained as a public project, released under the [MIT License](LICENSE).<br>
-Found a bug or a drainer it misses? [Open an issue](https://github.com/MdAsif678/Cognitia-private/issues).
+Found a bug or a drainer it misses? [Open an issue](https://github.com/code-blooded-labs/Cognitia/issues).
 
 </div>
