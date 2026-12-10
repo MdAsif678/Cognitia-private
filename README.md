@@ -259,7 +259,7 @@ No secrets are stored in the repository. Deploy keys live in GitHub environment 
 
 <div align="center">
 
-Built by team **Code-Blooded**. Cognitia started at COGNITIA 2026 (Blockchain & Cybersecurity track) and is maintained as a public project.<br>
+Built by team **Code-Blooded**. Cognitia started at COGNITIA 2026 (Blockchain & Cybersecurity track) and is maintained as a public project, released under the [MIT License](LICENSE).<br>
 Found a bug or a drainer it misses? [Open an issue](https://github.com/MdAsif678/Cognitia-private/issues).
 
 </div>
