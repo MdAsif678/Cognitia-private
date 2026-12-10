@@ -5,7 +5,7 @@ name: Publish site
 # One-time setup: Settings -> Pages -> Source: "GitHub Actions".
 # Repository variables (Settings -> Secrets and variables -> Actions -> Variables), all optional:
 #   ANALYSIS_API_URL   public HTTPS URL of the analysis API, e.g. https://api.example.com
-#   SITE_REPO_URL      link shown in the footer
+#   SITE_REPO_URL      Source link in the footer (defaults to this repository)
 #   CHROME_STORE_URL   Chrome Web Store listing, once published
 #   DEMO_VIDEO_URL     demo video link
 on:
@@ -37,10 +37,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The Pages URL makes canonical links, link-preview images, robots.txt and sitemap.xml absolute.
+      - id: pages-config
+        uses: actions/configure-pages@v5
       - name: Build extension ZIP and site
         env:
+          SITE_URL: ${{ steps.pages-config.outputs.base_url }}
           SITE_API_BASE_URL: ${{ vars.ANALYSIS_API_URL }}
-          SITE_REPO_URL: ${{ vars.SITE_REPO_URL }}
+          SITE_REPO_URL: ${{ vars.SITE_REPO_URL || format('{0}/{1}', github.server_url, github.repository) }}
           SITE_CHROME_STORE_URL: ${{ vars.CHROME_STORE_URL }}
           SITE_DEMO_VIDEO_URL: ${{ vars.DEMO_VIDEO_URL }}
         run: npm run build:site
