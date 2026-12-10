@@ -16,7 +16,7 @@ Cognitia stops every transaction and signature request before your wallet shows 
 [![Publish site](https://github.com/MdAsif678/Cognitia-private/actions/workflows/site.yml/badge.svg)](https://github.com/MdAsif678/Cognitia-private/actions/workflows/site.yml)
 [![Deploy API to Render](https://github.com/MdAsif678/Cognitia-private/actions/workflows/deploy-render.yml/badge.svg)](https://github.com/MdAsif678/Cognitia-private/actions/workflows/deploy-render.yml)
 
-COGNITIA 2026 · Blockchain & Cybersecurity · **BLOCKCHAIN-PS2** · Team **Code-Blooded**
+Chrome · Edge · Brave &nbsp;|&nbsp; MetaMask and any EIP-6963 wallet &nbsp;|&nbsp; Ethereum mainnet and Sepolia
 
 <img src="docs/screenshots/landing-hero.png" alt="Cognitia landing page: a claim() request held, simulated and rated Critical before the wallet opens" width="100%">
 
@@ -85,18 +85,18 @@ sequenceDiagram
 
 > Use a test wallet for the live demo. The page is malicious on purpose.
 
-## Problem statement coverage
+## What it covers
 
-| PS2 requirement | How Cognitia meets it | Where |
+| Capability | How it works | Where |
 |---|---|---|
-| **1. Live state fork simulation** | Isolated Anvil fork per request, pinned to a verified block and block hash; upstream RPCs are only read. Mainnet and Sepolia, with rotating keyless public RPCs. | `packages/simulator` |
-| **2. Before/after state diff** | Native and ERC-20 balances, ERC-20/721/1155 allowances and approvals, `isApprovedForAll`, ERC-721 ownership, ERC-1155 balances. Immediate effects are kept separate from what a signature allows *later*. | `packages/simulator`, `services/api/src/engine` |
-| **3. Calldata decoding and danger statements** | Decodes standard calldata and flags unknown selectors. Plain-language findings for unlimited approvals to unverified/unknown spenders, `transferFrom` to non-owners, and `delegatecall` to unverified bytecode. A proxy forwarding to its own implementation is *not* flagged. | `services/api/src/engine`, `incoming/swastik-risk-engine`, `incoming/integration` |
-| **4. Drainer-kit signature database** | Chain-scoped records for documented drainer contracts (Inferno Drainer, PinkDrainer) and phishing domains (MetaMask's detect list), plus exact runtime bytecode-hash matching from fork observations. Each match carries its provenance. The database is deliberately small; see *Honest limits*. | `incoming/swastik-risk-engine` |
-| **5. Your own malicious contract** | **FakeNFTRewards**: "verify eligibility" (`setApprovalForAll`) then `claimRewards()` sweeps every NFT. **FakeRewardsDrainer**: `claim()` spends an existing approval. Both are deployed to Sepolia by GitHub Actions. | `incoming/ps2-project/src` |
-| **6. Real wallet interception** | MV3 extension: EIP-1193 + EIP-6963 interception before signing, immutable reviewed payload, Reject → 4001, Continue → forwarded exactly once. | `incoming/atif-extension` |
-| **7. Severity-ranked report** | Low / Medium / High / Critical verdicts, with findings, evidence, assumptions, coverage gaps and downloadable JSON. | extension side panel, playground |
-| **Deployable live via GitHub Actions** | Site → GitHub Pages; API → Render (deploys after checks pass); contracts → Sepolia. All from Actions. | `.github/workflows` |
+| **Live state fork simulation** | Isolated Anvil fork per request, pinned to a verified block and block hash; upstream RPCs are only read. Mainnet and Sepolia, with rotating keyless public RPCs. | `packages/simulator` |
+| **Before/after state diff** | Native and ERC-20 balances, ERC-20/721/1155 allowances and approvals, `isApprovedForAll`, ERC-721 ownership, ERC-1155 balances. Immediate effects are kept separate from what a signature allows *later*. | `packages/simulator`, `services/api/src/engine` |
+| **Calldata decoding and danger statements** | Decodes standard calldata and flags unknown selectors. Plain-language findings for unlimited approvals to unverified/unknown spenders, `transferFrom` to non-owners, and `delegatecall` to unverified bytecode. A proxy forwarding to its own implementation is *not* flagged. | `services/api/src/engine`, `incoming/swastik-risk-engine`, `incoming/integration` |
+| **Drainer-kit signature database** | Chain-scoped records for documented drainer contracts (Inferno Drainer, PinkDrainer) and phishing domains (MetaMask's detect list), plus exact runtime bytecode-hash matching from fork observations. Each match carries its provenance. The database is deliberately small; see *Honest limits*. | `incoming/swastik-risk-engine` |
+| **Malicious test contracts of our own** | **FakeNFTRewards**: "verify eligibility" (`setApprovalForAll`) then `claimRewards()` sweeps every NFT. **FakeRewardsDrainer**: `claim()` spends an existing approval. Both are deployed to Sepolia by GitHub Actions. | `incoming/ps2-project/src` |
+| **Real wallet interception** | MV3 extension: EIP-1193 + EIP-6963 interception before signing, immutable reviewed payload, Reject → 4001, Continue → forwarded exactly once. | `incoming/atif-extension` |
+| **Severity-ranked report** | Low / Medium / High / Critical verdicts, with findings, evidence, assumptions, coverage gaps and downloadable JSON. | extension side panel, playground |
+| **Deployed from GitHub Actions** | Site → GitHub Pages; API → Render (deploys after checks pass); contracts → Sepolia. All from Actions. | `.github/workflows` |
 
 ## Live deployment
 
@@ -259,6 +259,7 @@ No secrets are stored in the repository. Deploy keys live in GitHub environment 
 
 <div align="center">
 
-Built by team **Code-Blooded** for **COGNITIA 2026**, Blockchain & Cybersecurity, PS2.
+Built by team **Code-Blooded**. Cognitia started at COGNITIA 2026 (Blockchain & Cybersecurity track) and is maintained as a public project.<br>
+Found a bug or a drainer it misses? [Open an issue](https://github.com/MdAsif678/Cognitia-private/issues).
 
 </div>
